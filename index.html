@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KisaanMitra - Farmer's Digital Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('k.jpg') no-repeat center center;
+            background-size: cover;
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: #4CAF50;
+        }
+        .language-selector {
+            background-color: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        #chatbot {
+            transition: all 0.3s ease;
+        }
+        .chatbot-closed {
+            transform: translateY(100%);
+        }
+        .chatbot-icon {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Selection Floating Button -->
+    <div class="fixed bottom-20 right-4 z-40">
+        <button id="languageBtn" class="bg-green-600 text-white p-3 rounded-full shadow-lg hover:bg-green-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+        </button>
+        <div id="languageDropdown" class="absolute right-0 bottom-full mb-2 w-48 bg-white rounded-md shadow-lg hidden">
+            <div class="py-1">
+                <button onclick="changeLanguage('en')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">English</button>
+                <button onclick="changeLanguage('hi')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">हिन्दी</button>
+                <button onclick="changeLanguage('mr')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">मराठी</button>
+                <button onclick="changeLanguage('te')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">తెలుగు</button>
+                <button onclick="changeLanguage('ta')" class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100">தமிழ்</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header with Navigation -->
+    <header class="hero-bg text-white">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/091cf7a5-2d28-48f9-98ad-9fa5a1eec55c.png" alt="KisaanMitra logo showing a farmer with tractor in green and white colors" class="h-12 w-12 rounded-full">
+                    <h1 class="text-2xl font-bold ml-3">KisaanMitra</h1>
+                </div>
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-6">
+                        <li><a href="#" class="hover:text-green-300 transition">Home</a></li>
+                        <li><a href="#features" class="hover:text-green-300 transition">Features</a></li>
+                        <li><a href="#about" class="hover:text-green-300 transition">About</a></li>
+                        <li><a href="#contact" class="hover:text-green-300 transition">Contact</a></li>
+                    </ul>
+                </nav>
+                <button class="md:hidden text-white focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+            <div class="text-center py-16">
+                <h2 class="text-4xl font-bold mb-4">Digital Solutions for<br>Modern Farmers</h2>
+                <p class="text-xl mb-8">Empowering small farmers with technology to increase productivity and profitability</p>
+                <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition">Get Started</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Feature Tabs -->
+        <div id="features" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Our Features</h2>
+            
+            <div class="flex overflow-x-auto md:justify-center mb-6">
+                <button class="tab-btn active px-6 py-3 font-medium text-green-600 border-b-2 border-green-600" data-tab="pest">Pest Detection</button>
+                <button class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="weather">Weather</button>
+                <button class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="soil">Soil Health</button>
+                <button class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="prices">Mandi Prices</button>
+                <button class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="tutorials">Tutorials</button>
+            </div>
+
+            <!-- Pest Detection Tab -->
+            <div id="pest" class="tab-content active">
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Pest & Disease Detection</h3>
+                    <p class="mb-6 text-gray-600">Upload a photo of your crop leaves, fruits or plants to identify pests and diseases with our AI-powered detection system.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center h-64 flex flex-col items-center justify-center">
+                                <div id="pestPreview" class="hidden mb-4">
+                                    <img id="pestPreviewImg" src="#" alt="Preview of uploaded plant photo" class="max-h-40 mx-auto">
+                                </div>
+                                <input type="file" id="pestUpload" accept="image/*" class="hidden">
+                                <button id="uploadPestBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition">
+                                    Upload Photo
+                                </button>
+                                <p class="text-sm text-gray-500 mt-2">JPG, PNG up to 5MB</p>
+                                <button id="capturePestBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition mt-4">
+                                    Take Photo
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-gray-50 rounded-lg p-6 h-64 overflow-y-auto">
+                                <h4 class="text-lg font-semibold mb-3 text-gray-700">Detection Results</h4>
+                                <div id="pestResults" class="text-center py-16">
+                                    <p class="text-gray-500">Upload a photo to see analysis results</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-yellow-50 border-l-4 border-yellow-400">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-yellow-700">
+                                    For accurate results: Take clear photos of affected leaves/plants in good lighting. Include both close-up and whole plant shots if possible.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Tab -->
+            <div id="weather" class="tab-content">
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Regional Weather Forecast</h3>
+                    <p class="mb-6 text-gray-600">Get accurate weather forecasts for your region to plan farming activities effectively.</p>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2">Select Your Region</label>
+                        <select id="weatherRegion" class="w-full md:w-64 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">-- Select Region --</option>
+                            <option value="north">North India</option>
+                            <option value="south">South India</option>
+                            <option value="east">East India</option>
+                            <option value="west">West India</option>
+                            <option value="central">Central India</option>
+                            <option value="northeast">Northeast India</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <div class="w-full md:w-96 bg-blue-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <h4 class="text-lg font-semibold">Current Weather</h4>
+                                <div class="ml-auto flex items-center">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/904ba294-5d38-4f53-ac75-9085ceb7adbb.png" alt="Sunny weather icon with bright yellow sun" class="h-8">
+                                    <span class="ml-2 font-medium">26°C</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 text-sm">
+                                <div class="py-2">
+                                    <div class="text-gray-500">Humidity</div>
+                                    <div class="font-medium">65%</div>
+                                </div>
+                                <div class="py-2">
+                                    <div class="text-gray-500">Wind</div>
+                                    <div class="font-medium">8 km/h</div>
+                                </div>
+                                <div class="py-2">
+                                    <div class="text-gray-500">Rainfall</div>
+                                    <div class="font-medium">0 mm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold mb-3 text-gray-700">5-Day Forecast</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-2">
+                        <div class="bg-white border rounded-lg p-4 text-center">
+                            <div class="font-medium mb-2">Today</div>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/96a4038a-0942-4078-95c1-f8a3200b839c.png" alt="Partly cloudy weather icon with white clouds and small sun" class="mx-auto h-10 mb-2">
+                            <div class="text-gray-700">
+                                <span class="font-medium">26°</span>
+                                <span class="text-gray-500 ml-1">21°</span>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 text-center">
+                            <div class="font-medium mb-2">Tue</div>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8c8b7a70-6013-4a31-8afc-154687ee1e79.png" alt="Rainy weather icon with dark cloud and rain drops" class="mx-auto h-10 mb-2">
+                            <div class="text-gray-700">
+                                <span class="font-medium">24°</span>
+                                <span class="text-gray-500 ml-1">20°</span>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 text-center">
+                            <div class="font-medium mb-2">Wed</div>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e4154cb9-25d5-4a98-89b5-ef8163df3e6f.png" alt="Sunny weather icon with bright yellow sun" class="mx-auto h-10 mb-2">
+                            <div class="text-gray-700">
+                                <span class="font-medium">28°</span>
+                                <span class="text-gray-500 ml-1">22°</span>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 text-center">
+                            <div class="font-medium mb-2">Thu</div>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/90e0888f-a8ba-4902-91d3-6c8aa3cc2255.png" alt="Partly cloudy weather icon with white clouds and small sun" class="mx-auto h-10 mb-2">
+                            <div class="text-gray-700">
+                                <span class="font-medium">27°</span>
+                                <span class="text-gray-500 ml-1">21°</span>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-lg p-4 text-center">
+                            <div class="font-medium mb-2">Fri</div>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/befe3d22-dfa6-4b96-a2a4-73df3db6234a.png" alt="Sunny weather icon with bright yellow sun" class="mx-auto h-10 mb-2">
+                            <div class="text-gray-700">
+                                <span class="font-medium">29°</span>
+                                <span class="text-gray-500 ml-1">23°</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-blue-700">
+                                    Current weather advisory: Light rain expected tomorrow afternoon. Consider postponing irrigation applications.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soil Health Tab -->
+            <div id="soil" class="tab-content">
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Soil Health Analysis</h3>
+                    <p class="mb-6 text-gray-600">Scan your soil using your device camera to get insights about nutrient levels and health conditions.</p>
+                    
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex-1">
+                            <div id="soilScanner" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center h-64 flex flex-col items-center justify-center relative">
+                                <div id="soilVideoContainer" class="hidden w-full h-full">
+                                    <video id="soilVideo" class="w-full h-full object-cover rounded-lg" autoplay playsinline></video>
+                                </div>
+                                <canvas id="soilCanvas" class="hidden absolute top-0 left-0 w-full h-full"></canvas>
+                                <div id="soilPreview" class="hidden mb-4">
+                                    <img id="soilPreviewImg" src="#" alt="Preview of captured soil sample" class="max-h-40 mx-auto">
+                                </div>
+                                <button id="captureSoilBtn" class="hidden bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition">
+                                    Capture Photo
+                                </button>
+                                <button id="startSoilScanBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition">
+                                    Start Soil Scan
+                                </button>
+                                <p class="text-sm text-gray-500 mt-2">Point camera at soil sample in good lighting</p>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-gray-50 rounded-lg p-6 h-64 overflow-y-auto">
+                                <h4 class="text-lg font-semibold mb-3 text-gray-700">Analysis Results</h4>
+                                <div id="soilResults" class="text-center py-16">
+                                    <p class="text-gray-500">Scan your soil to see analysis results</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-600" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <h5 class="ml-2 font-semibold text-gray-800">How to Collect Samples</h5>
+                            </div>
+                            <ul class="text-sm text-gray-700 pl-1 list-disc list-inside">
+                                <li class="mb-1">Take samples from 6-8 inches deep</li>
+                                <li class="mb-1">Collect from multiple locations</li>
+                                <li class="mb-1">Avoid areas near fertilizer or compost</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <h5 class="ml-2 font-semibold text-gray-800">Ideal Parameters</h5>
+                            </div>
+                            <ul class="text-sm text-gray-700 pl-1 list-disc list-inside">
+                                <li class="mb-1">pH: 6.0-7.0 for most crops</li>
+                                <li class="mb-1">Nitrogen: Medium-High levels</li>
+                                <li class="mb-1">Organic matter: > 3%</li>
+                            </ul>
+                        </div>
+                        <div class="bg-orange-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-600" viewBox="0 0 20 20" fill="currentColor">
+                                        <path d="M5.5 16a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 16h-8z" />
+                                    </svg>
+                                </div>
+                                <h5 class="ml-2 font-semibold text-gray-800">Weather Impact</h5>
+                            </div>
+                            <ul class="text-sm text-gray-700 pl-1 list-disc list-inside">
+                                <li class="mb-1">Test soil before rainy season</li>
+                                <li class="mb-1">Moist soil provides better results</li>
+                                <li class="mb-1">Avoid testing right after rain</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mandi Prices Tab -->
+            <div id="prices" class="tab-content">
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Market Prices (Mandi Rates)</h3>
+                    <p class="mb-6 text-gray-600">Latest agricultural commodity prices from major markets across India, updated daily.</p>
+                    
+                    <div class="mb-6">
+                        <div class="flex flex-col md:flex-row md:items-center gap-4 mb-4">
+                            <div class="flex-1">
+                                <label class="block text-gray-700 mb-2">Select State</label>
+                                <select id="priceState" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                    <option value="">-- Select State --</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="punjab">Punjab</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="tamilnadu">Tamil Nadu</option>
+                                    <option value="andhra">Andhra Pradesh</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <label class="block text-gray-700 mb-2">Select Commodity</label>
+                                <select id="priceCommodity" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                    <option value="">-- Select Commodity --</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="rice">Rice</option>
+                                    <option value="cotton">Cotton</option>
+                                    <option value="sugarcane">Sugarcane</option>
+                                    <option value="pulses">Pulses</option>
+                                    <option value="vegetables">Vegetables</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button id="getPricesBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition h-[42px]">
+                                    Get Prices
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Market</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Commodity</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Variety</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price (₹/Quintal)</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Change</th>
+                                </tr>
+                            </thead>
+                            <tbody id="priceResults" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">
+                                        Select state and commodity to see market prices
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M12 1.586l-4 4v12.828l4-4V1.586zM3.707 3.293A1 1 0 002 4v10a1 1 0 00.293.707L6 18.414V5.586L3.707 3.293z" clip-rule="evenodd" />
+                                </svg>
+                                <h4 class="ml-2 font-semibold text-gray-800">Price Trends</h4>
+                            </div>
+                            <div class="text-center py-4">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8f2286d1-96a4-4d24-84c6-3cfbf1bd9bd7.png" alt="Line chart showing wheat price trends over last 6 months" class="mx-auto rounded-lg">
+                            </div>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center mb-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z" clip-rule="evenodd" />
+                                </svg>
+                                <h4 class="ml-2 font-semibold text-gray-800">Best Selling Markets</h4>
+                            </div>
+                            <div class="text-center py-4">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8ec4f905-37e2-4619-992d-d7bfec58099b.png" alt="Bar chart comparing wheat prices across different markets" class="mx-auto rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tutorials Tab -->
+            <div id="tutorials" class="tab-content">
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Voice-Based Farming Tutorials</h3>
+                    <p class="mb-6 text-gray-600">Learn best farming practices through interactive voice-guided tutorials in your preferred language.</p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <div class="w-full md:w-1/2 lg:w-1/3">
+                            <div class="bg-white border rounded-lg overflow-hidden h-full">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1885b11d-76be-431a-a22f-fb053fc1862d.png" alt="Farmer learning irrigation techniques from mobile phone in field" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h4 class="font-bold text-lg mb-2">Organic Farming Basics</h4>
+                                    <p class="text-gray-600 text-sm mb-3">Learn techniques for chemical-free farming with natural alternatives</p>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Beginner</span>
+                                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded ml-1">15 min</span>
+                                        </div>
+                                        <button class="voice-btn bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-1 rounded transition" data-audio="organic_farming.mp3">
+                                            Play
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 lg:w-1/3">
+                            <div class="bg-white border rounded-lg overflow-hidden h-full">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2076e602-e74b-4562-bac5-29662743630f.png" alt="Farmer inspecting drip irrigation system in vegetable farm" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h4 class="font-bold text-lg mb-2">Drip Irrigation Setup</h4>
+                                    <p class="text-gray-600 text-sm mb-3">Complete guide to installing and maintaining drip irrigation systems</p>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Intermediate</span>
+                                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded ml-1">22 min</span>
+                                        </div>
+                                        <button class="voice-btn bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-1 rounded transition" data-audio="drip_irrigation.mp3">
+                                            Play
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 lg:w-1/3">
+                            <div class="bg-white border rounded-lg overflow-hidden h-full">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4b766571-2e3f-466a-9c05-5c5f5124e219.png" alt="Agricultural expert demonstrating pest control methods in wheat field" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h4 class="font-bold text-lg mb-2">Natural Pest Control</h4>
+                                    <p class="text-gray-600 text-sm mb-3">Effective organic methods to protect crops from common pests</p>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Beginner</span>
+                                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded ml-1">18 min</span>
+                                        </div>
+                                        <button class="voice-btn bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-1 rounded transition" data-audio="pest_control.mp3">
+                                            Play
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                        <div class="flex items-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10m-4 4h3m-9-8h4m-4 12h2" />
+                            </svg>
+                            <h4 class="ml-2 text-lg font-semibold text-gray-800">Add Reminder</h4>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 mb-4">
+                            <div class="flex-1">
+                                <input type="text" id="reminderText" placeholder="Reminder text (e.g., Fertilize tomatoes)" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div class="flex-1 md:w-64">
+                                <input type="datetime-local" id="reminderDate" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                        </div>
+                        <button id="addReminderBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition">
+                            Set Reminder
+                        </button>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0-4H4m12 0a7 7 0 00-7-7m0 0a7 7 0 00-7 7m7-7V3m0 0h4m-4 0a7 7 0 017 7m0 0v4m0-4H4" />
+                            </svg>
+                            <h4 class="ml-2 text-lg font-semibold text-gray-800">Interactive Voice Assistance</h4>
+                        </div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <button id="startVoiceBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0-4H4m12 0a7 7 0 00-7-7m0 0a7 7 0 00-7 7m7-7V3m0 0h4m-4 0a7 7 0 017 7m0 0v4m0-4H4" />
+                                </svg>
+                                Speak to Ask Question
+                            </button>
+                            <div id="voiceStatus" class="text-gray-600">
+                                Tap above to activate voice assistant
+                            </div>
+                        </div>
+                        <div id="voiceResults" class="bg-white rounded-lg p-4 min-h-32 border"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chatbot Interface -->
+    <div id="chatbot" class="fixed bottom-4 right-4 w-full max-w-sm bg-white rounded-lg shadow-xl overflow-hidden transform chatbot-closed transition-transform duration-300 ease-in-out">
+        <div class="bg-green-600 px-4 py-3 flex justify-between items-center">
+            <h3 class="text-white font-semibold">Farm Assistant</h3>
+            <button id="closeChatbotBtn" class="text-white hover:text-gray-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+        <div id="chatbotMessages" class="p-4 h-64 overflow-y-auto bg-gray-50">
+            <div class="flex mb-4">
+                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm max-w-xs">
+                        <p class="text-sm">Namaste! I'm your farming assistant. How can I help you today?</p>
+                    </div>
+                    <div class="text-xs text-gray-500 mt-1 pl-1">Just now</div>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 bg-white border-t">
+            <div class="flex">
+                <input id="chatbotInput" type="text" placeholder="Type your question..." class="flex-1 border border-gray-300 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+                <button id="chatbotSendBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2 rounded-r-lg transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+            <div class="mt-2 text-xs text-gray-500">You can ask about crop diseases, market prices, farming techniques, etc.</div>
+        </div>
+    </div>
+    <button id="openChatbotBtn" class="fixed bottom-4 right-4 z-30 bg-green-600 text-white p-4 rounded-full shadow-lg hover:bg-green-700 transition chatbot-icon hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">KisaanMitra</h4>
+                    <p class="text-sm text-gray-400">Empowering farmers with digital tools to enhance productivity and profitability.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition">Features</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span>123 Farm Road, Agri Nagar, Maharashtra 400001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>help@kisaanmitra.in</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-sm text-gray-400 mb-4">Subscribe for farming tips and updates</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 bg-gray-700 text-white px-4 py-2 rounded-l focus:outline-none focus:ring-1 focus:ring-green-500">
+                        <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-r transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-sm text-gray-400 text-center">
+                <p>© 2023 KisaanMitra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for functionality -->
+    <script>
+        // Tab Switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and tabs
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding tab
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Language Selection
+        const languageBtn = document.getElementById('languageBtn');
+        const languageDropdown = document.getElementById('languageDropdown');
+
+        languageBtn.addEventListener('click', () => {
+            languageDropdown.classList.toggle('hidden');
+        });
+
+        function changeLanguage(lang) {
+            alert('Changing language to ' + lang);
+            languageDropdown.classList.add('hidden');
+            // Here you would typically make an AJAX call to switch language content
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!languageBtn.contains(e.target) && !languageDropdown.contains(e.target)) {
+                languageDropdown.classList.add('hidden');
+            }
+        });
+
+        // Pest Detection Image Upload
+        const pestUpload = document.getElementById('pestUpload');
+        const uploadPestBtn = document.getElementById('uploadPestBtn');
+        const pestPreview = document.getElementById('pestPreview');
+        const pestPreviewImg = document.getElementById('pestPreviewImg');
+        const capturePestBtn = document.getElementById('capturePestBtn');
+        const pestResults = document.getElementById('pestResults');
+
+        uploadPestBtn.addEventListener('click', () => {
+            pestUpload.click();
+        });
+
+        pestUpload.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    pestPreviewImg.src = e.target.result;
+                    pestPreview.classList.remove('hidden');
+                    uploadPestBtn.textContent = 'Upload New';
+                    
+                    // Simulate analysis
+                    setTimeout(() => {
+                        pestResults.innerHTML = `
+                            <div class="text-left">
+                                <h5 class="font-semibold mb-2">Possible Issues Detected:</h5>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li class="text-red-600"><strong>Powdery Mildew</strong> (85% confidence)</li>
+                                    <li class="text-yellow-600"><strong>Leaf Miner Damage</strong> (62% confidence)</li>
+                                </ul>
+                                <div class="mt-4">
+                                    <h5 class="font-semibold mb-2">Recommended Actions:</h5>
+                                    <ol class="list-decimal pl-5 space-y-1">
+                                        <li>Apply neem oil spray (2ml/liter) every 7 days</li>
+                                        <li>Remove affected leaves to prevent spread</li>
+                                        <li>Improve air circulation around plants</li>
+                                    </ol>
+                                </div>
+                                <div class="mt-4">
+                                    <button class="bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2 px-4 rounded-lg transition">
+                                        View Detailed Solutions
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }, 2000);
+                };
+                
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        // Soil Scanning Camera Access
+        const startSoilScanBtn = document.getElementById('startSoilScanBtn');
+        const soilVideoContainer = document.getElementById('soilVideoContainer');
+        const soilVideo = document.getElementById('soilVideo');
+        const soilCanvas = document.getElementById('soilCanvas');
+        const soilPreview = document.getElementById('soilPreview');
+        const soilPreviewImg = document.getElementById('soilPreviewImg');
+        const captureSoilBtn = document.getElementById('captureSoilBtn');
+        const soilResults = document.getElementById('soilResults');
+
+        startSoilScanBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                soilVideo.srcObject = stream;
+                soilVideoContainer.classList.remove('hidden');
+                startSoilScanBtn.classList.add('hidden');
+                captureSoilBtn.classList.remove('hidden');
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                alert('Could not access camera. Please check permissions.');
+            }
+        });
+
+        captureSoilBtn.addEventListener('click', () => {
+            // Capture image from video stream
+            const ctx = soilCanvas.getContext('2d');
+            soilCanvas.width = soilVideo.videoWidth;
+            soilCanvas.height = soilVideo.videoHeight;
+            ctx.drawImage(soilVideo, 0, 0, soilCanvas.width, soilCanvas.height);
+            
+            // Display preview
+            soilPreviewImg.src = soilCanvas.toDataURL('image/png');
+            soilPreview.classList.remove('hidden');
+            
+            // Stop video stream
+            soilVideo.srcObject.getTracks().forEach(track => track.stop());
+            soilVideoContainer.classList.add('hidden');
+            captureSoilBtn.classList.add('hidden');
+            
+            // Simulate analysis
+            setTimeout(() => {
+                soilResults.innerHTML = `
+                    <div class="text-left">
+                        <h5 class="font-semibold mb-2">Soil Analysis Results:</h5>
+                        <div class="grid grid-cols-2 gap-2 text-sm">
+                            <div class="bg-blue-50 p-2 rounded">
+                                <div class="text-gray-700">pH Level</div>
+                                <div class="font-bold text-blue-700">6.2 (Ideal)</div>
+                            </div>
+                            <div class="bg-green-50 p-2 rounded">
+                                <div class="text-gray-700">Nitrogen</div>
+                                <div class="font-bold text-green-700">Medium</div>
+                            </div>
+                            <div class="bg-yellow-50 p-2 rounded">
+                                <div class="text-gray-700">Phosphorus</div>
+                                <div class="font-bold text-yellow-700">Low</div>
+                            </div>
+                            <div class="bg-purple-50 p-2 rounded">
+                                <div class="text-gray-700">Potassium</div>
+                                <div class="font-bold text-purple-700">High</div>
+                            </div>
+                            <div class="bg-red-50 p-2 rounded col-span-2">
+                                <div class="text-gray-700">Organic Matter</div>
+                                <div class="font-bold text-red-700">1.8% (Needs Improvement)</div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5 class="font-semibold mb-2">Recommendations:</h5>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li>Add compost (2kg per sq.m) to improve organic content</li>
+                                <li>Apply balanced NPK fertilizer (15:15:15) at 100g/sq.m</li>
+                                <li>Consider green manure crops to maintain soil health</li>
+                            </ol>
+                        </div>
+                    </div>
+                `;
+            }, 3000);
+        });
+
+        // Market Prices
+        const getPricesBtn = document.getElementById('getPricesBtn');
+        const priceState = document.getElementById('priceState');
+        const priceCommodity = document.getElementById('priceCommodity');
+        const priceResults = document.getElementById('priceResults');
+
+        getPricesBtn.addEventListener('click', () => {
+            if (priceState.value && priceCommodity.value) {
+                // Simulate API call
+                setTimeout(() => {
+                    priceResults.innerHTML = `
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10">
+                                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b611bb37-bab2-4bdc-9d20-d23a0663783a.png" alt="Market in Mumbai with farmers selling grains" class="h-10 w-10 rounded-full">
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-sm font-medium text-gray-900">Kurla APMC</div>
+                                        <div class="text-sm text-gray-500">Mumbai, Maharashtra</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">${priceCommodity.options[priceCommodity.selectedIndex].text}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">Grade A</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900">₹2,342</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    +5.2%
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10">
+                                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cdc631af-1c24-4a1c-804a-2e27df7bd05f.png" alt="Market in Pune with vegetable vendors" class="h-10 w-10 rounded-full">
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-sm font-medium text-gray-900">Pune APMC</div>
+                                        <div class="text-sm text-gray-500">Pune, Maharashtra</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">${priceCommodity.options[priceCommodity.selectedIndex].text}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">Grade B</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900">₹2,215</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                    -2.1%
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 h-10 w-10">
+                                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3ea9a6a4-a329-4b01-8d9b-461ca1d8a77e.png" alt="Market in Nashik with fresh produce" class="h-10 w-10 rounded-full">
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="text-sm font-medium text-gray-900">Nashik APMC</div>
+                                        <div class="text-sm text-gray-500">Nashik, Maharashtra</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">${priceCommodity.options[priceCommodity.selectedIndex].text}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">Grade A</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-900">₹2,410</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                    +3.7%
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }, 1500);
+            } else {
+                alert('Please select both state and commodity');
+            }
+        });
+
+        // Voice Tutorials
+        const voiceBtns = document.querySelectorAll('.voice-btn');
+        const startVoiceBtn = document.getElementById('startVoiceBtn');
+        const voiceStatus = document.getElementById('voiceStatus');
+        const voiceResults = document.getElementById('voiceResults');
+        const addReminderBtn = document.getElementById('addReminderBtn');
+
+        // Simulate voice playback
+        voiceBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tutorial = this.getAttribute('data-audio');
+                alert(`Playing audio tutorial: ${tutorial}`);
+            });
+        });
+
+        // Simulate voice recognition
+        startVoiceBtn.addEventListener('click', function() {
+            voiceStatus.textContent = 'Listening... Speak now (e.g., "How to treat pest infection")';
+            setTimeout(() => {
+                voiceResults.innerHTML = `
+                    <div class="mb-2">
+                        <div class="text-sm text-gray-500">You asked:</div>
+                        <div class="font-medium">"How to treat yellow spots on wheat leaves"</div>
+                    </div>
+                    <div class="p-3 bg-green-50 rounded-lg">
+                        <div class="text-sm text-gray-500 mb-1">Response:</div>
+                        <div>Yellow spots on wheat leaves could indicate several conditions. The most common is...</div>
+                        <button class="mt-2 text-sm text-green-600 hover:text-green-800 font-medium">Read full response</button>
+                    </div>
+                `;
+                voiceStatus.textContent = 'Tap above to ask another question';
+            }, 3000);
+        });
+
+        // Reminder functionality
+        addReminderBtn.addEventListener('click', function() {
+            const text = document.getElementById('reminderText').value;
+            const date = document.getElementById('reminderDate').value;
+            
+            if (text && date) {
+                const datetime = new Date(date);
+                alert(`Reminder set: "${text}" on ${datetime.toLocaleString()}`);
+                document.getElementById('reminderText').value = '';
+                document.getElementById('reminderDate').value = '';
+            } else {
+                alert('Please enter both reminder text and date/time');
+            }
+        });
+
+        // Chatbot functionality
+        const openChatbotBtn = document.getElementById('openChatbotBtn');
+        const closeChatbotBtn = document.getElementById('closeChatbotBtn');
+        const chatbot = document.getElementById('chatbot');
+        const chatbotSendBtn = document.getElementById('chatbotSendBtn');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+
+        // Toggle chatbot visibility
+        openChatbotBtn.addEventListener('click', () => {
+            chatbot.classList.remove('chatbot-closed');
+            openChatbotBtn.classList.add('hidden');
+        });
+
+        closeChatbotBtn.addEventListener('click', () => {
+            chatbot.classList.add('chatbot-closed');
+            setTimeout(() => {
+                openChatbotBtn.classList.remove('hidden');
+            }, 300);
+        });
+
+        // Send message
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                // Add user message
+                const userMsgDiv = document.createElement('div');
+                userMsgDiv.className = 'flex justify-end mb-4';
+                userMsgDiv.innerHTML = `
+                    <div class="flex-1">
+                        <div class="bg-blue-600 text-white p-3 rounded-lg rounded-tr-none shadow-sm max-w-xs ml-auto">
+                            <p class="text-sm">${message}</p>
+                        </div>
+                        <div class="text-xs text-gray-500 mt-1 text-right pr-1">Just now</div>
+                    </div>
+                `;
+                chatbotMessages.appendChild(userMsgDiv);
+                
+                // Clear input
+                chatbotInput.value = '';
+                
+                // Simulate bot response
+                setTimeout(() => {
+                    const botMsgDiv = document.createElement('div');
+                    botMsgDiv.className = 'flex mb-4';
+                    botMsgDiv.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm max-w-xs">
+                                <p class="text-sm">I found this information that might help with "${message}"...</p>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1 pl-1">Just now</div>
+                        </div>
+                    `;
+                    chatbotMessages.appendChild(botMsgDiv);
+                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        chatbotSendBtn.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Auto-show chatbot after delay (simulating proactive help)
+        setTimeout(() => {
+            openChatbotBtn.classList.remove('hidden');
+        }, 10000);
+    </script>
+</body>
+</html>
+
